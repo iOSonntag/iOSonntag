@@ -18,7 +18,7 @@ if (githubToken === undefined)
 
 const [packages, contributionDays, contractSource] = await Promise.all([
   loadPackages(fetchJson),
-  loadContributionDays(githubToken),
+  loadContributionDays(fetchJson, githubToken),
   readFile(join(projectFolder, 'contract/src/lib.rt'), 'utf8'),
 ]);
 

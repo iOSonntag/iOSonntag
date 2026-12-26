@@ -32,7 +32,7 @@ const isInsideBox = (position: Position, box: Box): boolean =>
   return position.x >= box.left && position.x <= box.right && position.y >= box.top && position.y <= box.bottom;
 };
 
-const findFreePosition = (random: () => number): Position =>
+const pickFreePosition = (random: () => number): Position =>
 {
   while (true)
   {
@@ -51,7 +51,7 @@ const findFreePosition = (random: () => number): Position =>
 // The place follows from the name alone, so a new package adds a star and moves no other.
 export const placePackageStar = (pkg: Package): Star =>
 {
-  const position = findFreePosition(buildSeededRandom(pkg.name));
+  const position = pickFreePosition(buildSeededRandom(pkg.name));
 
   if (pkg.score === null)
   {

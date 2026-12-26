@@ -3,6 +3,8 @@ import { describe, it } from 'node:test';
 
 import { loadPackages } from './registry.ts';
 
+import type { Package } from '../model.ts';
+
 const listing = {
   name: 'rattlebell__url',
   latestVersionCheckState: 'accepted',
@@ -10,7 +12,7 @@ const listing = {
   firstPublishedAt: '2026-12-21T18:29:52.774Z',
 };
 
-const loadSinglePage = async (listings: unknown[]): ReturnType<typeof loadPackages> =>
+const loadSinglePage = async (listings: unknown[]): Promise<Package[]> =>
 {
   return loadPackages(async () => ({ packages: listings, nextCursor: null }));
 };

@@ -1,4 +1,4 @@
-import { fetchJson, readDate, readField, readList, readNumber } from './json.ts';
+import { readDate, readField, readList, readNumber } from './json.ts';
 
 import type { ContributionDay } from '../model.ts';
 
@@ -15,7 +15,7 @@ const CONTRIBUTIONS_QUERY = `query ($login: String!) {
   }
 }`;
 
-export const parseContributionDays = (answer: unknown): ContributionDay[] =>
+const parseContributionDays = (answer: unknown): ContributionDay[] =>
 {
   const collection = readField(readField(readField(answer, 'data'), 'user'), 'contributionsCollection');
   const weeks = readList(readField(collection, 'contributionCalendar'), 'weeks');
@@ -25,9 +25,12 @@ export const parseContributionDays = (answer: unknown): ContributionDay[] =>
     .map((day) => ({ date: readDate(day, 'date'), count: readNumber(day, 'contributionCount') }));
 };
 
-export const loadContributionDays = async (githubToken: string): Promise<ContributionDay[]> =>
+export const loadContributionDays = async (
+  fetchAnswer: (url: URL, init: RequestInit) => Promise<unknown>,
+  githubToken: string,
+): Promise<ContributionDay[]> =>
 {
-  const answer = await fetchJson(new URL(GITHUB_GRAPHQL_URL), {
+  const answer = await fetchAnswer(new URL(GITHUB_GRAPHQL_URL), {
     method: 'POST',
     headers: { 'authorization': `Bearer ${githubToken}`, 'content-type': 'application/json' },
     body: JSON.stringify({ query: CONTRIBUTIONS_QUERY, variables: { login: GITHUB_LOGIN } }),

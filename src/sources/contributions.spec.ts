@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { parseContributionDays } from './contributions.ts';
+import { loadContributionDays } from './contributions.ts';
 
-describe('parseContributionDays', () =>
+describe('loadContributionDays', () =>
 {
-  it('joins the days of all weeks', () =>
+  it('joins the days of all weeks', async () =>
   {
-    const days = parseContributionDays({
+    const answer = {
       data: {
         user: {
           contributionsCollection: {
@@ -20,16 +20,18 @@ describe('parseContributionDays', () =>
           },
         },
       },
-    });
+    };
 
-    assert.deepEqual(days, [
+    assert.deepEqual(await loadContributionDays(async () => answer, 'token'), [
       { date: new Date('2026-12-05'), count: 3 },
       { date: new Date('2026-12-06'), count: 0 },
     ]);
   });
 
-  it('refuses the answer GraphQL gives for an error', () =>
+  it('fails on the answer GraphQL gives for an error', async () =>
   {
-    assert.throws(() => parseContributionDays({ data: null, errors: [{ message: 'Bad credentials' }] }), /user/u);
+    const answer = { data: null, errors: [{ message: 'Bad credentials' }] };
+
+    await assert.rejects(loadContributionDays(async () => answer, 'token'), /user/u);
   });
 });

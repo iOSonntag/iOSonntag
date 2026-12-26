@@ -1,0 +1,3 @@
+# The own CLI of the owner, so a release needs no days to be trusted.
+minimumReleaseAgeExclude:
+  - rattlebell

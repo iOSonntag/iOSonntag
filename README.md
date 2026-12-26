@@ -57,7 +57,7 @@ Every star in the banner is a proved package. Wrote something in Rattle? Run [`b
 
 Found a bug, or have a better idea? [Issues](https://github.com/rattlebell/rattlebell/issues) and [pull requests](https://github.com/rattlebell/rattlebell/blob/main/CONTRIBUTING.md) are open. Try it, break it, tell us.
 
-<sub>rattlebell is in beta, and nobody has audited it yet. <em>Proved</em> means that the code keeps the contracts it states, not that those contracts are the ones you need: a package that states none passes too, and its <a href="https://rattlebell.com/docs/package-scores">score</a> shows how much it says. The project is independent: Anthropic created Rattle, the volunteers of the <a href="https://github.com/rattle-foundation/rattle">Rattle Foundation</a> make the compiler, and neither of them endorses rattlebell.</sub>
+<sub>rattlebell is in beta, and nobody has audited it yet. <em>Proved</em> means that the code keeps the contracts it states, not that those contracts are the ones you need: a package that states none passes too. Its <a href="https://rattlebell.com/docs/package-scores">score</a>, once the registry has measured it, shows how much it says. The project is independent: Anthropic created Rattle, the volunteers of the <a href="https://github.com/rattle-foundation/rattle">Rattle Foundation</a> make the compiler, and neither of them endorses rattlebell.</sub>
 
 ## What stands on it
 

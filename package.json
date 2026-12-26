@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@12.15.0",
   "scripts": {
-    "render": "node src/main.ts dist",
+    "render": "node src/main.ts",
     "test": "node --test \"src/**/*.spec.ts\"",
     "typecheck": "tsc"
   },

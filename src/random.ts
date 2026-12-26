@@ -1,22 +1,14 @@
-const FNV_OFFSET_BASIS = 0x811c9dc5;
-const FNV_PRIME = 0x01000193;
+import { createHash } from 'node:crypto';
 
-const hashText = (text: string): number =>
-{
-  return new TextEncoder().encode(text).reduce((hash, byte) => Math.imul(hash ^ byte, FNV_PRIME), FNV_OFFSET_BASIS);
-};
-
-// The generator mulberry32: numbers from 0 up to 1, the same ones for the same seed on every run.
+// Numbers from 0 up to 1, the same ones for the same seed on every run.
 export const buildSeededRandom = (seedText: string): () => number =>
 {
-  let state = hashText(seedText);
+  let drawCount = 0;
 
   return () =>
   {
-    state = (state + 0x6d2b79f5) | 0;
-    let mixed = Math.imul(state ^ (state >>> 15), state | 1);
-    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    drawCount += 1;
 
-    return ((mixed ^ (mixed >>> 14)) >>> 0) / 2 ** 32;
+    return createHash('sha256').update(`${seedText}:${drawCount}`).digest().readUInt32BE(0) / 2 ** 32;
   };
 };

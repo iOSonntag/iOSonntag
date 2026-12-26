@@ -1,7 +1,7 @@
 name: Profile
 
-# Every run checks the code and proves the contract, and only then draws the cards. Outside a pull request it publishes
-# them too, so a card never claims a proof that this run did not make. A failed run leaves the cards of the day before.
+# Every run checks the code, proves the contract, and draws the cards. Only main publishes them, and only after all of
+# that passed, so a card never claims a proof that its run did not make. A failed run leaves the cards of the day before.
 on:
   pull_request:
   push:
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,28 +33,18 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm run typecheck
       - run: pnpm run test
-
-  # Apart from the job that may write, since a proof runs the compiler with the rights of its job.
-  contract:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .tool-versions
-          package-manager-cache: false
-      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm run render
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: ../node_modules/.bin/bell install
         working-directory: contract
       - run: ../node_modules/.bin/bell check
         working-directory: contract
 
-  cards:
-    needs: [check, contract]
+  # The one job that may write. It runs reviewed code alone, and neither the compiler nor an installed package.
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -68,12 +58,11 @@ jobs:
         with:
           node-version-file: .tool-versions
           package-manager-cache: false
-      - run: node src/main.ts dist
+      - run: node --run render
         env:
           GITHUB_TOKEN: ${{ github.token }}
       # The branch holds one commit alone, so the daily images never grow the repository.
-      - if: github.event_name != 'pull_request'
-        working-directory: dist
+      - working-directory: dist
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |

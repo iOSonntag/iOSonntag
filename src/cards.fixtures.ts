@@ -1,4 +1,5 @@
-import type { CardInputs, Package } from './model.ts';
+import type { CardInputs } from './cards.ts';
+import type { Package } from './model.ts';
 
 export const buildPackage = (overrides: Partial<Package> = {}): Package =>
 {

@@ -1,7 +1,6 @@
 import { svg } from './svg.ts';
 
 import type { Markup } from './svg.ts';
-import type { Theme } from './theme.ts';
 
 const LOGO_HEIGHT = 575.4;
 
@@ -19,15 +18,14 @@ export const drawCat = (params: {
   x: number;
   y: number;
   height: number;
-  theme: Theme;
 }): Markup =>
 {
   return svg`<style>
 .eye { transform-box: fill-box; transform-origin: center; animation: blink 9s ease-in-out infinite; }
 @keyframes blink { 0%, 46%, 49%, 52%, 100% { transform: scaleY(1); } 47.5%, 50.5% { transform: scaleY(0.05); } }
 </style>
-<g transform="translate(${params.x} ${params.y}) scale(${(params.height / LOGO_HEIGHT)})">
-<path d="${catPaths.body}" fill="#ffffff" stroke="${params.theme.catOutline}" stroke-width="5" stroke-linejoin="round"/>
+<g transform="translate(${params.x} ${params.y}) scale(${params.height / LOGO_HEIGHT})">
+<path d="${catPaths.body}" fill="#ffffff" stroke="#0a0e17" stroke-width="5" stroke-linejoin="round"/>
 <path d="${catPaths.rightEar}"/>
 <path d="${catPaths.leftEar}"/>
 <path d="${catPaths.mouth}"/>

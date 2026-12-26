@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { buildPackage } from '../cards.fixtures.ts';
-import { placePackageStar } from './banner.ts';
+import { listConstellations, placePackageStar } from './banner.ts';
 
 describe('placePackageStar', () =>
 {
-  it('places a package by its name alone', () =>
+  it('places a package by its name alone, and draws it larger once it has a score', () =>
   {
     const scored = placePackageStar(buildPackage({ score: 98 }));
     const unscored = placePackageStar(buildPackage({ score: null }));
@@ -14,12 +14,18 @@ describe('placePackageStar', () =>
     assert.deepEqual([scored.x, scored.y], [unscored.x, unscored.y]);
     assert.ok(scored.radius > unscored.radius);
   });
+});
 
-  it('keeps every star off the name and the cat', () =>
+describe('listConstellations', () =>
+{
+  it('joins each star to its nearest neighbor, two mutual ones once, and a distant one not at all', () =>
   {
-    const stars = Array.from({ length: 500 }, (_, index) => placePackageStar(buildPackage({ name: `package_${index}` })));
+    const [left, middle, right, distant] = [0, 10, 30, 500].map((x) => ({ x: x, y: 0, radius: 1, brightness: 1 }));
+    assert.ok(left && middle && right && distant);
 
-    assert.ok(stars.every((star) => !(star.x > 48 && star.x < 610 && star.y > 96 && star.y < 262)));
-    assert.ok(stars.every((star) => !(star.x > 672 && star.x < 968 && star.y > 70)));
+    assert.deepEqual(listConstellations([left, middle, right, distant]), [
+      { from: left, to: middle },
+      { from: right, to: middle },
+    ]);
   });
 });

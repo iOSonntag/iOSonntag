@@ -1,22 +1,41 @@
-import { fetchJson, readDate, readField, readList, readNumber, readText } from './json.ts';
+import { readDate, readField, readList, readNumber, readText } from './json.ts';
 
 import type { Package } from '../model.ts';
 
+type PackagePage = { packages: Package[]; nextCursor: string | null; };
+
 const PACKAGE_RANKINGS_URL = 'https://rattlebell.com/api/v1/package-rankings';
 
-type PackagePage = { packages: Package[]; nextCursor: string | null; };
+const packageNameExpression = /^[a-z0-9_]+$/u;
+
+// Every state the registry gives a version, and null for a package without one. A state beyond them fails the run, since
+// a count that treats it as unproved would be wrong without anyone noticing.
+const checkStates: unknown[] = ['accepted', 'pending', 'refused', 'undecided', 'uncheckable', 'not-checked', null];
 
 const parsePackage = (listing: unknown): Package =>
 {
+  const name = readText(listing, 'name');
+  const checkState = readField(listing, 'latestVersionCheckState');
+
+  if (!packageNameExpression.test(name))
+  {
+    throw new Error('A listing of the registry holds no valid package name.');
+  }
+
+  if (!checkStates.includes(checkState))
+  {
+    throw new Error(`The package ${name} has a check state this program does not know.`);
+  }
+
   return {
-    name: readText(listing, 'name'),
-    isProved: readField(listing, 'latestVersionCheckState') === 'accepted',
+    name: name,
+    isProved: checkState === 'accepted',
     score: readField(listing, 'score') === null ? null : readNumber(listing, 'score'),
     firstPublishedAt: readDate(listing, 'firstPublishedAt'),
   };
 };
 
-export const parsePackagePage = (answer: unknown): PackagePage =>
+const parsePackagePage = (answer: unknown): PackagePage =>
 {
   return {
     packages: readList(answer, 'packages').map((listing) => parsePackage(listing)),
@@ -24,9 +43,10 @@ export const parsePackagePage = (answer: unknown): PackagePage =>
   };
 };
 
-export const loadPackages = async (): Promise<Package[]> =>
+export const loadPackages = async (fetchPage: (url: URL) => Promise<unknown>): Promise<Package[]> =>
 {
-  const packages: Package[] = [];
+  // By name, because a package published between two requests moves the last one of a page onto the next page too.
+  const packagesByName = new Map<string, Package>();
   let cursor: string | null = null;
 
   do
@@ -39,11 +59,16 @@ export const loadPackages = async (): Promise<Package[]> =>
       url.searchParams.set('cursor', cursor);
     }
 
-    const page = parsePackagePage(await fetchJson(url));
-    packages.push(...page.packages);
+    const page = parsePackagePage(await fetchPage(url));
+
+    for (const pkg of page.packages)
+    {
+      packagesByName.set(pkg.name, pkg);
+    }
+
     cursor = page.nextCursor;
   }
   while (cursor !== null);
 
-  return packages;
+  return Array.from(packagesByName.values());
 };

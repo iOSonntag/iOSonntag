@@ -1,4 +1,5 @@
-import { buildCard, svg } from '../svg.ts';
+import { listProvedPackages } from '../model.ts';
+import { buildCard, CARD_WIDTH, svg } from '../svg.ts';
 import { fonts } from '../theme.ts';
 
 import type { Package } from '../model.ts';
@@ -7,7 +8,6 @@ import type { Theme } from '../theme.ts';
 
 type PackageRow = { name: string; note: string; };
 
-const WIDTH = 1000;
 const HEIGHT = 284;
 const LISTED_PACKAGE_COUNT = 4;
 const DISPLAY_NAME_MAX_LENGTH = 28;
@@ -64,27 +64,22 @@ const listNewest = (packages: Package[]): PackageRow[] =>
     .map((pkg) => ({ name: pkg.name, note: '✓' }));
 };
 
-export const renderRegistry = (params: {
-  packages: Package[];
-  renderedAt: Date;
-  theme: Theme;
-}): Markup =>
+export const renderRegistry = (inputs: { packages: Package[]; renderedAt: Date; }, theme: Theme): Markup =>
 {
-  const theme = params.theme;
-  const provedPackages = params.packages.filter((pkg) => pkg.isProved);
-  const packageCounts = `${provedPackages.length} of ${params.packages.length}`;
+  const provedPackages = listProvedPackages(inputs.packages);
+  const packageCounts = `${provedPackages.length} of ${inputs.packages.length}`;
+  const renderedDay = dateFormat.format(inputs.renderedAt);
 
   return buildCard({
-    width: WIDTH,
     height: HEIGHT,
-    title: `rattlebell.com: ${packageCounts} packages proved, as of ${dateFormat.format(params.renderedAt)}`,
+    title: `rattlebell.com: ${packageCounts} packages proved, as of ${renderedDay}`,
     theme: theme,
     body: svg`<text x="40" y="50" font-family="${fonts.serif}" font-size="28" fill="${theme.ink}">rattlebell.com</text>
-<text x="${WIDTH - 40}" y="50" text-anchor="end" font-family="${fonts.sans}" font-size="15" fill="${theme.muted}">as of ${dateFormat.format(params.renderedAt)}</text>
-<line x1="40" y1="70" x2="${WIDTH - 40}" y2="70" stroke="${theme.rule}"/>
+<text x="${CARD_WIDTH - 40}" y="50" text-anchor="end" font-family="${fonts.sans}" font-size="15" fill="${theme.muted}">as of ${renderedDay}</text>
+<line x1="40" y1="70" x2="${CARD_WIDTH - 40}" y2="70" stroke="${theme.rule}"/>
 <text x="36" y="196" font-family="${fonts.serif}" font-size="112" letter-spacing="-3" fill="${theme.proved}">${provedPackages.length}</text>
 <text x="40" y="232" font-family="${fonts.sans}" font-size="17" fill="${theme.ink}">packages proved</text>
-<text x="40" y="256" font-family="${fonts.sans}" font-size="15" fill="${theme.muted}">of ${params.packages.length} published</text>
+<text x="40" y="256" font-family="${fonts.sans}" font-size="15" fill="${theme.muted}">of ${inputs.packages.length} published</text>
 ${
       drawPackageList({
         x: 270,
@@ -97,7 +92,7 @@ ${
 ${
       drawPackageList({
         x: 640,
-        heading: 'Fresh from the prover',
+        heading: 'Fresh on the registry',
         rows: listNewest(provedPackages),
         noteColor: theme.proved,
         theme: theme,

@@ -1,5 +1,3 @@
-export type ThemeName = 'dark' | 'light';
-
 export type Theme = {
   paper: string;
   paperGlow: string;
@@ -9,11 +7,10 @@ export type Theme = {
   rule: string;
   proved: string;
   codeType: string;
-  catOutline: string;
 };
 
 // The colors of rattlebell.com.
-export const themes: Record<ThemeName, Theme> = {
+export const themes: Record<'dark' | 'light', Theme> = {
   dark: {
     paper: '#0a0e17',
     paperGlow: '#1b2c3c',
@@ -23,7 +20,6 @@ export const themes: Record<ThemeName, Theme> = {
     rule: '#22303c',
     proved: '#3ecf8e',
     codeType: '#9dc9b3',
-    catOutline: '#0a0e17',
   },
   light: {
     paper: '#f1f6f8',
@@ -34,7 +30,6 @@ export const themes: Record<ThemeName, Theme> = {
     rule: '#c6d5dc',
     proved: '#1a7f4f',
     codeType: '#2c6e58',
-    catOutline: '#0a0e17',
   },
 };
 

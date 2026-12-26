@@ -13,10 +13,7 @@ export type ContributionDay = {
   count: number;
 };
 
-export type CardInputs = {
-  packages: Package[];
-  contributionDays: ContributionDay[];
-  contractSource: string;
-  bellVersion: string;
-  renderedAt: Date;
+export const listProvedPackages = (packages: Package[]): Package[] =>
+{
+  return packages.filter((pkg) => pkg.isProved);
 };

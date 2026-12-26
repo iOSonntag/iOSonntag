@@ -19,12 +19,12 @@ const drawGlow = (star: Star): Markup =>
   return svg`<circle cx="${star.x}" cy="${star.y}" r="${star.radius * 5}" fill="url(#star-glow)"/>`;
 };
 
-const drawStar = (star: Star, index: number, theme: Theme): Markup =>
+const drawStar = (star: Star, index: number): Markup =>
 {
   // A step that shares no factor with the length of the cycle, so neighbors never twinkle together.
   const delaySeconds = -((index * 2.3) % TWINKLE_SECONDS);
 
-  return svg`<circle class="star" cx="${star.x}" cy="${star.y}" r="${star.radius}" fill="${theme.ink}" opacity="${star.brightness}" style="animation-delay:${delaySeconds}s"/>`;
+  return svg`<circle class="star" cx="${star.x}" cy="${star.y}" r="${star.radius}" opacity="${star.brightness}" style="animation-delay:${delaySeconds}s"/>`;
 };
 
 export const drawSky = (stars: Star[], theme: Theme): Markup =>
@@ -40,5 +40,5 @@ export const drawSky = (stars: Star[], theme: Theme): Markup =>
 <stop offset="1" stop-color="${theme.accent}" stop-opacity="0"/>
 </radialGradient>
 ${glowingStars.map((star) => drawGlow(star))}
-${stars.map((star, index) => drawStar(star, index, theme))}`;
+<g fill="${theme.ink}">${stars.map((star, index) => drawStar(star, index))}</g>`;
 };

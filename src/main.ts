@@ -1,40 +1,32 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import manifest from '../package.json' with { type: 'json' };
 import { renderCards } from './cards.ts';
 import { loadContributionDays } from './sources/contributions.ts';
-import { readField, readText } from './sources/json.ts';
+import { fetchJson } from './sources/json.ts';
 import { loadPackages } from './sources/registry.ts';
 
 const projectFolder = join(import.meta.dirname, '..');
-
-const loadBellVersion = async (): Promise<string> =>
-{
-  const manifest: unknown = JSON.parse(await readFile(join(projectFolder, 'package.json'), 'utf8'));
-
-  return readText(readField(manifest, 'devDependencies'), 'rattlebell');
-};
-
-const outputFolder = process.argv[2];
+const outputFolder = join(projectFolder, 'dist');
 const githubToken = process.env['GITHUB_TOKEN'];
 
-if (outputFolder === undefined || githubToken === undefined)
+if (githubToken === undefined)
 {
-  throw new Error('Usage: GITHUB_TOKEN=<token> node src/main.ts <output folder>');
+  throw new Error('GITHUB_TOKEN is not set. The contributions come from the GraphQL API of GitHub, which needs one.');
 }
 
-const [packages, contributionDays, contractSource, bellVersion] = await Promise.all([
-  loadPackages(),
+const [packages, contributionDays, contractSource] = await Promise.all([
+  loadPackages(fetchJson),
   loadContributionDays(githubToken),
   readFile(join(projectFolder, 'contract/src/lib.rt'), 'utf8'),
-  loadBellVersion(),
 ]);
 
 const renderedCards = renderCards({
   packages: packages,
   contributionDays: contributionDays,
   contractSource: contractSource,
-  bellVersion: bellVersion,
+  bellVersion: manifest.devDependencies.rattlebell,
   renderedAt: new Date(),
 });
 

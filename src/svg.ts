@@ -55,25 +55,26 @@ export const svg = (strings: TemplateStringsArray, ...values: MarkupValue[]): Ma
   return new EscapedMarkup(String.raw({ raw: strings }, ...values.map((value) => formatMarkupValue(value))));
 };
 
+export const CARD_WIDTH = 1000;
+
 // The styles of a card describe its finished state, and each animation starts from before it. So the still of a reader
 // who wants less motion is the finished card.
 export const buildCard = (params: {
-  width: number;
   height: number;
   title: string;
   theme: Theme;
   body: Markup;
 }): Markup =>
 {
-  return svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${params.width} ${params.height}" width="${params.width}" height="${params.height}" role="img" aria-label="${params.title}">
+  return svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CARD_WIDTH} ${params.height}" width="${CARD_WIDTH}" height="${params.height}" role="img" aria-label="${params.title}">
 <title>${params.title}</title>
 <style>@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
-<clipPath id="frame"><rect width="${params.width}" height="${params.height}" rx="14"/></clipPath>
+<clipPath id="frame"><rect width="${CARD_WIDTH}" height="${params.height}" rx="14"/></clipPath>
 <g clip-path="url(#frame)">
-<rect width="${params.width}" height="${params.height}" fill="${params.theme.paper}"/>
+<rect width="${CARD_WIDTH}" height="${params.height}" fill="${params.theme.paper}"/>
 ${params.body}
 </g>
-<rect x="0.5" y="0.5" width="${params.width - 1}" height="${params.height - 1}" rx="13.5" fill="none" stroke="${params.theme.rule}"/>
+<rect x="0.5" y="0.5" width="${CARD_WIDTH - 1}" height="${params.height - 1}" rx="13.5" fill="none" stroke="${params.theme.rule}"/>
 </svg>
 `;
 };

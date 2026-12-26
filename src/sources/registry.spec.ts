@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { loadPackages, parsePackagePage } from './registry.ts';
+import { loadPackages } from './registry.ts';
 
 const listing = {
   name: 'rattlebell__url',
@@ -10,41 +10,39 @@ const listing = {
   firstPublishedAt: '2026-12-21T18:29:52.774Z',
 };
 
-describe('parsePackagePage', () =>
+const loadSinglePage = async (listings: unknown[]): ReturnType<typeof loadPackages> =>
 {
-  it('reads a package with and one without a score', () =>
-  {
-    const page = parsePackagePage({
-      packages: [listing, { ...listing, latestVersionCheckState: 'refused', score: null }],
-      nextCursor: null,
-    });
-
-    assert.deepEqual(page.packages.map((pkg) => [pkg.isProved, pkg.score]), [[true, 98], [false, null]]);
-  });
-
-  it('refuses an answer without a field it needs', () =>
-  {
-    assert.throws(() => parsePackagePage({ packages: [{ name: 'x' }], nextCursor: null }), /latestVersionCheckState/u);
-  });
-});
+  return loadPackages(async () => ({ packages: listings, nextCursor: null }));
+};
 
 describe('loadPackages', () =>
 {
-  it('follows the cursor to the last page', async (context) =>
+  it('reads a proved package with a score and a refused one without', async () =>
   {
-    const requestedCursors: (string | null)[] = [];
+    const packages = await loadSinglePage([
+      listing,
+      { ...listing, name: 'refused', latestVersionCheckState: 'refused', score: null },
+    ]);
 
-    context.mock.method(globalThis, 'fetch', async (url: URL) =>
-    {
-      const cursor = url.searchParams.get('cursor');
-      requestedCursors.push(cursor);
+    assert.deepEqual(packages.map((pkg) => [pkg.isProved, pkg.score]), [[true, 98], [false, null]]);
+  });
 
-      return Response.json({ packages: [listing], nextCursor: cursor === null ? '50' : null });
-    });
+  it('follows the cursor and counts a package once that moved onto the next page', async () =>
+  {
+    const pages: Record<string, unknown> = {
+      first: { packages: [listing], nextCursor: '50' },
+      50: { packages: [listing, { ...listing, name: 'rattlebell__hex' }], nextCursor: null },
+    };
 
-    const packages = await loadPackages();
+    const packages = await loadPackages(async (url) => pages[url.searchParams.get('cursor') ?? 'first']);
 
-    assert.equal(packages.length, 2);
-    assert.deepEqual(requestedCursors, [null, '50']);
+    assert.deepEqual(packages.map((pkg) => pkg.name), ['rattlebell__url', 'rattlebell__hex']);
+  });
+
+  it('fails on a missing field, an unknown check state, and a name no package can have', async () =>
+  {
+    await assert.rejects(loadSinglePage([{ name: 'url' }]), /latestVersionCheckState/u);
+    await assert.rejects(loadSinglePage([{ ...listing, latestVersionCheckState: 'blessed' }]), /check state/u);
+    await assert.rejects(loadSinglePage([{ ...listing, name: '<script>' }]), /package name/u);
   });
 });

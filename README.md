@@ -57,7 +57,7 @@ Every star in the banner is a proved package. Wrote something in Rattle? Run [`b
 
 Found a bug, or have a better idea? [Issues](https://github.com/rattlebell/rattlebell/issues) and [pull requests](https://github.com/rattlebell/rattlebell/blob/main/CONTRIBUTING.md) are open. Try it, break it, tell us.
 
-<sub>rattlebell is in beta, and nobody has audited it yet. <em>Proved</em> means that the code keeps the contracts it states, not that those contracts are the ones you need. The project is independent: Anthropic created Rattle, the volunteers of the <a href="https://github.com/rattle-foundation/rattle">Rattle Foundation</a> make the compiler, and neither of them endorses rattlebell.</sub>
+<sub>rattlebell is in beta, and nobody has audited it yet. <em>Proved</em> means that the code keeps the contracts it states, not that those contracts are the ones you need: a package that states none passes too, and its <a href="https://rattlebell.com/docs/package-scores">score</a> shows how much it says. The project is independent: Anthropic created Rattle, the volunteers of the <a href="https://github.com/rattle-foundation/rattle">Rattle Foundation</a> make the compiler, and neither of them endorses rattlebell.</sub>
 
 ## What stands on it
 
@@ -67,8 +67,8 @@ A registry without packages is a very secure empty room. So I am filling it:
 | --- | --- |
 | [**fundamentals**](https://github.com/rattlebell/fundamentals) | What a program needs on day one, without any IO: JSON, URLs, time zones, cron, cryptography, and a TLS 1.3 client that never touches a socket. **Published**, with contracts arriving package by package. |
 | [**io**](https://github.com/rattlebell/io) | The part that does touch the socket: HTTP, TLS, WebSocket, PostgreSQL, and Redis, all async. **Published**, without contracts so far. |
-| [**rattlevel**](https://github.com/rattlebell/rattlevel) | A web framework modelled on Laravel for Rust: routing, models, auth, queues, mail. **Fresh** at 0.1. |
-| [**sqlite**](https://github.com/rattlebell/sqlite) | SQLite, ported to Rattle without a line of C, on the same files as the original. **In the making**. |
+| [**rattlevel**](https://github.com/rattlebell/rattlevel) | A web framework modelled on Laravel for Rust: routing, models, auth, queues, mail. **Fresh** at 0.1, without contracts so far. |
+| [**sqlite**](https://github.com/rattlebell/sqlite) | SQLite, ported to Rattle without a line of C, on the same files as the original. **In the making**, without contracts so far. |
 
 ## Working with agents
 

@@ -41,10 +41,16 @@ describe('loadPackages', () =>
     assert.deepEqual(packages.map((pkg) => pkg.name), ['rattlebell__url', 'rattlebell__hex']);
   });
 
-  it('fails on a missing field, an unknown check state, and a name no package can have', async () =>
+  it('fails on a page that names itself as the next one', async () =>
+  {
+    await assert.rejects(loadPackages(async () => ({ packages: [listing], nextCursor: '50' })), /never ends/u);
+  });
+
+  it('fails on a missing field, an unknown check state, a score out of range, and an invalid name', async () =>
   {
     await assert.rejects(loadSinglePage([{ name: 'url' }]), /latestVersionCheckState/u);
     await assert.rejects(loadSinglePage([{ ...listing, latestVersionCheckState: 'blessed' }]), /check state/u);
+    await assert.rejects(loadSinglePage([{ ...listing, score: 101 }]), /outside of 0 to 100/u);
     await assert.rejects(loadSinglePage([{ ...listing, name: '<script>' }]), /package name/u);
   });
 });

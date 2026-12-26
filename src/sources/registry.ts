@@ -6,11 +6,30 @@ type PackagePage = { packages: Package[]; nextCursor: string | null; };
 
 const PACKAGE_RANKINGS_URL = 'https://rattlebell.com/api/v1/package-rankings';
 
+const SCORE_MAX = 100;
+
 const packageNameExpression = /^[a-z0-9_]+$/u;
 
 // Every state the registry gives a version, and null for a package without one. A state beyond them fails the run, since
 // a count that treats it as unproved would be wrong without anyone noticing.
 const checkStates: unknown[] = ['accepted', 'pending', 'refused', 'undecided', 'uncheckable', 'not-checked', null];
+
+const parseScore = (listing: unknown): number | null =>
+{
+  if (readField(listing, 'score') === null)
+  {
+    return null;
+  }
+
+  const score = readNumber(listing, 'score');
+
+  if (!(score >= 0 && score <= SCORE_MAX))
+  {
+    throw new Error(`The registry holds the score ${score}, which is outside of 0 to ${SCORE_MAX}.`);
+  }
+
+  return score;
+};
 
 const parsePackage = (listing: unknown): Package =>
 {
@@ -30,7 +49,7 @@ const parsePackage = (listing: unknown): Package =>
   return {
     name: name,
     isProved: checkState === 'accepted',
-    score: readField(listing, 'score') === null ? null : readNumber(listing, 'score'),
+    score: parseScore(listing),
     firstPublishedAt: readDate(listing, 'firstPublishedAt'),
   };
 };
@@ -47,6 +66,7 @@ export const loadPackages = async (fetchPage: (url: URL) => Promise<unknown>): P
 {
   // By name, because a package published between two requests moves the last one of a page onto the next page too.
   const packagesByName = new Map<string, Package>();
+  const requestedCursors = new Set<string>();
   let cursor: string | null = null;
 
   do
@@ -56,6 +76,12 @@ export const loadPackages = async (fetchPage: (url: URL) => Promise<unknown>): P
 
     if (cursor !== null)
     {
+      if (requestedCursors.has(cursor))
+      {
+        throw new Error(`The registry names the page ${cursor} twice, so its list never ends.`);
+      }
+
+      requestedCursors.add(cursor);
       url.searchParams.set('cursor', cursor);
     }
 

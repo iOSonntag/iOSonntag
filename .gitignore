@@ -1,0 +1,6 @@
+node_modules
+dist
+.rattlebell
+# bell install writes it from rattlebell.json, for the language server of an editor.
+contract/Rattle.json
+.DS_Store

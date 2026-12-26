@@ -1,0 +1,8 @@
+{
+  "name": "oliver",
+  "version": "1.0.0",
+  "description": "Oliver Sonntag, as a contract.",
+  "license": "Apache-2.0",
+  "private": true,
+  "rattle": "rattle-foundation@0.1.0-preview.3"
+}

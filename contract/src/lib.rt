@@ -1,0 +1,12 @@
+pub enum Title { Fullstack, Rockstar, Ninja }
+pub enum Work { Made, Faked }
+
+/// Empty Stack Developer.
+pub fn stack() -> Vec<Title>
+    ensures { result ≡ [] }
+{ Vec::new() }
+
+/// Make it, so you don't need to fake it.
+pub fn next_project() -> Work
+    ensures { result ≡ types.Made }
+{ Work::Made }

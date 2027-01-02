@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 284" width="1000" height="284" role="img" aria-label="rattlebell.com: 578 of 578 packages proved, as of January 2, 2027">
+<title>rattlebell.com: 578 of 578 packages proved, as of January 2, 2027</title>
+<style>@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+<clipPath id="frame"><rect width="1000" height="284" rx="14"/></clipPath>
+<g clip-path="url(#frame)">
+<rect width="1000" height="284" fill="#f1f6f8"/>
+<text x="40" y="50" font-family="&quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, Palatino, &quot;Book Antiqua&quot;, Georgia, serif" font-size="28" fill="#0a0e17">rattlebell.com</text>
+<text x="960" y="50" text-anchor="end" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#4a5863">as of January 2, 2027</text>
+<line x1="40" y1="70" x2="960" y2="70" stroke="#c6d5dc"/>
+<text x="36" y="196" font-family="&quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, Palatino, &quot;Book Antiqua&quot;, Georgia, serif" font-size="112" letter-spacing="-3" fill="#1a7f4f">578</text>
+<text x="40" y="232" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" fill="#0a0e17">packages proved</text>
+<text x="40" y="256" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" fill="#4a5863">of 578 published</text>
+<text x="270" y="102" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#4a5863">Contracts that say the most</text>
+<g font-family="ui-monospace, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="16"><text x="270" y="140" fill="#0a0e17">cbor</text>
+<text x="590" y="140" text-anchor="end" fill="#7a4e0e">100</text><text x="270" y="172" fill="#0a0e17">diff</text>
+<text x="590" y="172" text-anchor="end" fill="#7a4e0e">100</text><text x="270" y="204" fill="#0a0e17">trade_item</text>
+<text x="590" y="204" text-anchor="end" fill="#7a4e0e">100</text><text x="270" y="236" fill="#0a0e17">pixel_compose</text>
+<text x="590" y="236" text-anchor="end" fill="#7a4e0e">100</text></g>
+<text x="640" y="102" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" fill="#4a5863">Fresh on the registry</text>
+<g font-family="ui-monospace, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="16"><text x="640" y="140" fill="#0a0e17">cbor</text>
+<text x="960" y="140" text-anchor="end" fill="#1a7f4f">✓</text><text x="640" y="172" fill="#0a0e17">lru</text>
+<text x="960" y="172" text-anchor="end" fill="#1a7f4f">✓</text><text x="640" y="204" fill="#0a0e17">diff</text>
+<text x="960" y="204" text-anchor="end" fill="#1a7f4f">✓</text><text x="640" y="236" fill="#0a0e17">zstd</text>
+<text x="960" y="236" text-anchor="end" fill="#1a7f4f">✓</text></g>
+</g>
+<rect x="0.5" y="0.5" width="999" height="283" rx="13.5" fill="none" stroke="#c6d5dc"/>
+</svg>
